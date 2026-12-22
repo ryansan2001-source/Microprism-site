@@ -8,7 +8,7 @@
   --color-panel: #172234;
   --color-line: #29344a;
   --color-fog: #a6acbd;
-  --color-fog-soft: #737b90;
+  --color-fog-soft: #8b93a8;
   --color-paper: #f4f2ee;
   /* Warm horizon accents (from the icon's amber glow). */
   --color-ember: #e6a15c;
@@ -21,6 +21,8 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text",
     "Helvetica Neue", Arial, sans-serif;
 
+  --font-display: var(--font-barlow), var(--font-sans);
+
   --radius-card: 20px;
 }
 
@@ -29,38 +31,35 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Keeps section headings clear of the sticky nav. */
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background-color: var(--color-ink);
-  /* Icon-inspired horizon: cool sky up top, warm amber glow lower-right. */
-  background-image: radial-gradient(
-      120% 80% at 50% -10%,
-      rgba(119, 161, 212, 0.16),
-      transparent 55%
-    ),
-    radial-gradient(
-      90% 70% at 100% 110%,
-      rgba(201, 121, 58, 0.12),
-      transparent 55%
-    );
-  background-attachment: fixed;
   color: var(--color-paper);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle grain, echoing the app's film-grain looks. */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-halation);
+  outline-offset: 3px;
 }
 
 .text-balance {
@@ -87,4 +86,380 @@ body {
 
 .prose-policy p {
   max-width: 65ch;
+}
+
+/* ---------- Buttons ---------- */
+
+@layer components {
+  .button {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-ember);
+    color: var(--color-ink);
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .button:hover {
+    background: var(--color-halation);
+  }
+  .button-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+  .button-light {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .button-light:hover {
+    background: var(--color-panel);
+  }
+
+  /* ---------- Home page layout ---------- */
+
+  .wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 5.5rem 1.25rem;
+  }
+  .band {
+    background: var(--color-ink-soft);
+  }
+  .wrap h2 {
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem);
+    line-height: 1.05;
+  }
+  .wrap a:not(.button) {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--color-ember);
+    font-weight: 600;
+  }
+  .wrap a:not(.button):hover {
+    color: var(--color-halation);
+  }
+  .lede {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--color-fog);
+    text-wrap: pretty;
+  }
+  .fine {
+    margin-top: 1.5rem;
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-fog-soft);
+  }
+  .intro .lede + a {
+    margin-top: 1rem;
+  }
+
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3rem 4rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.25rem, 2rem + 5.5vw, 6rem);
+    line-height: 0.95;
+  }
+  .actions {
+    margin-top: 2rem;
+  }
+
+  .split {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  /* ---------- Look viewer ---------- */
+
+  .viewer {
+    min-width: 0;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  .viewer-frame {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--color-panel);
+    --ring-r: 19cqw;
+  }
+  .viewer-frame > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+  .viewer-ring {
+    position: absolute;
+    width: calc(var(--ring-r) * 2);
+    height: calc(var(--ring-r) * 2);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
+  }
+  /* The microprism collar from the app icon: frosted above, faceted below. */
+  .viewer-ring::before {
+    content: "";
+    position: absolute;
+    inset: -5cqw;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 26%, transparent 30%) 0 0 / 5px 5px,
+      linear-gradient(rgba(255, 255, 255, 0.62) 50%, rgba(214, 218, 236, 0.36) 50%);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5cqw), #000 calc(100% - 5cqw + 1px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 5cqw), #000 calc(100% - 5cqw + 1px));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+  .viewer-ring:active {
+    cursor: grabbing;
+  }
+  .viewer-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    margin-top: 0.9rem;
+    min-height: 1.6rem;
+    font-size: 0.9375rem;
+    color: var(--color-fog);
+  }
+  .viewer-caption strong {
+    color: var(--color-paper);
+    font-size: 1.0625rem;
+  }
+  .viewer-strip {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    padding: 4px 4px 0.75rem;
+    margin-inline: -4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .viewer-strip button {
+    flex: none;
+    width: 4.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: var(--color-fog);
+    text-align: center;
+    cursor: pointer;
+  }
+  .viewer-strip img {
+    width: 100%;
+    height: 4.75rem;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+  }
+  .viewer-strip button:hover,
+  .viewer-strip button[aria-pressed="true"] {
+    color: var(--color-paper);
+  }
+  .viewer-strip button[aria-pressed="true"] img {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+  }
+
+  /* ---------- App screens ---------- */
+
+  .screen {
+    width: 100%;
+    max-width: 18rem;
+    margin-inline: auto;
+    padding: 0.5rem;
+    border-radius: 2.9rem;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .screen img {
+    width: 100%;
+    height: auto;
+    border-radius: 2.4rem;
+  }
+
+  /* ---------- Coach tips: styled like the tip card in the app ---------- */
+
+  .tips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .tips li {
+    border-radius: 0.9rem;
+    background: rgba(244, 242, 238, 0.92);
+    color: var(--color-ink);
+    padding: 0.6rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .news {
+    display: grid;
+    gap: 2.25rem;
+    margin-top: 2.5rem;
+  }
+  .news h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .news p {
+    margin-top: 0.5rem;
+    color: var(--color-fog);
+    line-height: 1.55;
+  }
+
+  .features {
+    display: grid;
+    gap: 1.6rem 2.5rem;
+    margin-top: 2.25rem;
+  }
+  .features dt {
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .features dd {
+    margin-top: 0.3rem;
+    color: var(--color-fog);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 59.99rem) {
+    .split-reverse > .screen {
+      order: 1;
+    }
+  }
+  .plain {
+    margin-top: 1.75rem;
+    max-width: 34rem;
+    color: var(--color-fog);
+    line-height: 1.5;
+  }
+  .plain li {
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .pair .screen {
+    padding: 2.6%;
+    border-radius: 16% / 7.6%;
+  }
+  .pair .screen img {
+    border-radius: 14% / 6.6%;
+  }
+
+  .pricing {
+    display: grid;
+    gap: 3rem;
+  }
+  .pricing .button {
+    margin-top: 2rem;
+  }
+  .pricing table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  .pricing th[scope="row"] {
+    font-weight: 400;
+  }
+  .pricing th {
+    text-align: left;
+    padding: 0.7rem 0;
+  }
+  .pricing td,
+  .pricing thead th:not(:first-child) {
+    width: 4.75rem;
+    text-align: center;
+  }
+  .pricing thead {
+    color: var(--color-fog);
+    font-size: 0.9375rem;
+  }
+  .pricing tbody tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .pricing td svg {
+    display: inline-block;
+    color: var(--color-ember);
+  }
+
+  /* The app icon's sky, used once. */
+  .horizon {
+    background: linear-gradient(
+      12deg,
+      #a8602a 0%,
+      #c98a4b 16%,
+      #c9b79c 38%,
+      #8fb0c0 64%,
+      #5f8cae 100%
+    );
+    color: var(--color-ink);
+    text-align: center;
+  }
+  .horizon img {
+    display: block;
+    margin: 0 auto 1.75rem;
+  }
+  .horizon .button {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .news {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    .features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+    }
+    /* Keep the whole photo and the looks on screen together. */
+    .hero .viewer {
+      max-width: min(34rem, calc((100svh - 20rem) * 0.8));
+      min-width: 22rem;
+    }
+    .split {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 6rem;
+    }
+    .split-wide {
+      grid-template-columns: minmax(0, 1fr) 34rem;
+      gap: 4rem;
+    }
+    .split-reverse {
+      grid-template-columns: 20rem minmax(0, 1fr);
+    }
+    .pricing {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6rem;
+    }
+  }
 }

@@ -12,14 +12,11 @@ const POLICY_URL = "https://ryansan2001-source.github.io/Microprism-site/privacy
 export default function Privacy() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-20">
-      <span className="text-[12px] uppercase tracking-widest text-ember">
-        Legal
-      </span>
-      <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
         Privacy Policy
       </h1>
       <p className="mt-4 text-[14px] text-fog-soft">
-        Effective date: 2026-08-23 &middot; Last updated: 2026-11-23
+        Effective date: 2026-08-23 &middot; Last updated: 2026-12-22
       </p>
 
       <div className="prose-policy mt-10 space-y-8 leading-relaxed text-fog">
@@ -77,6 +74,11 @@ export default function Privacy() {
               <strong className="text-paper">Microphone.</strong> Used only while
               you record a video, to capture its audio. The audio is part of the
               clip saved to your photo library; it is never sent anywhere.
+            </li>
+            <li>
+              <strong className="text-paper">Lock Screen camera.</strong> Photos
+              you take with it are saved to your photo library, like any other
+              Microprism photo. They are never uploaded.
             </li>
             <li>
               <strong className="text-paper">LUT files you import</strong> are

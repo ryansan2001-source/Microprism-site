@@ -7,14 +7,31 @@ export const metadata: Metadata = {
     "Get help with Microprism. Contact, frequently asked questions, and how to reach us.",
 };
 
-const faqs = [
+const faqs: { q: string; a: string; id?: string }[] = [
   {
     q: "How do I restore my purchase?",
     a: "Open Studio, tap the gear to open Settings, then tap Restore Purchase in the Purchase section. As long as you are signed in to the same Apple Account you bought with, your unlock will return at no charge.",
   },
   {
     q: "What's free, and what does the unlock include?",
-    a: "Free: honest RAW capture, a set of sample looks, the whole coach and face focus. The one-time unlock, never a subscription, adds the full look catalog, your own .cube LUTs, Studio editing and export, video and long exposure.",
+    a: "Free: honest RAW capture, the Daylight, Silver and Portrait looks, the whole coach, face focus and the Lock Screen camera. The one-time unlock, never a subscription, adds the full look catalog, your own .cube LUTs, Studio editing and export, video and long exposure.",
+  },
+  {
+    id: "lock-screen",
+    q: "How do I shoot from the Lock Screen?",
+    a: "First open Microprism once and allow camera and Photos access. Then touch and hold your Lock Screen, tap Customize, choose the Lock Screen, and replace one of the two bottom controls with Microprism. The control opens a quick camera in your current look, without unlocking. It takes photos only, and they save to your Photos library.",
+  },
+  {
+    q: "How do I take 48 MP photos?",
+    a: "Open Studio, tap the gear to open Settings, then turn on 48 MP Photos under Camera. The option appears only on iPhones that support it. These photos are saved as JPEGs and are not kept in Studio unless Apple ProRAW is on. Zoomed, manual exposure and burst shots use the standard size.",
+  },
+  {
+    q: "Can I take a landscape selfie without turning my iPhone?",
+    a: "Yes, on iPhones with the square Center Stage front camera. Switch to the front camera and tap the rotate button to turn the frame, or tap the people button to let it turn and zoom to fit everyone in.",
+  },
+  {
+    q: "How do I turn the coach off?",
+    a: "Tap the sparkles button at the top of the camera. Tap it again to bring the coach back.",
   },
   {
     q: "What is the difference between RAW and Apple ProRAW?",
@@ -50,7 +67,7 @@ const faqs = [
   },
   {
     q: "What iPhone and iOS version do I need?",
-    a: "Microprism is an iPhone app and requires a recent version of iOS. Some features, such as the Camera Control button, need newer hardware. The App Store listing shows the exact requirements for your device.",
+    a: "Microprism is an iPhone app and requires iOS 26 or later. Some features, such as the Camera Control button, need newer hardware. The App Store listing shows the exact requirements for your device.",
   },
   {
     q: "I found a bug or have a feature request. How do I reach you?",
@@ -61,10 +78,7 @@ const faqs = [
 export default function Support() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-20">
-      <span className="text-[12px] uppercase tracking-widest text-ember">
-        Support
-      </span>
-      <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
         How can we help?
       </h1>
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-fog">
@@ -93,7 +107,7 @@ export default function Support() {
       </h2>
       <dl className="mt-6 divide-y divide-line/70 border-y border-line/70">
         {faqs.map((item) => (
-          <div key={item.q} className="py-6">
+          <div key={item.q} id={item.id} className="py-6">
             <dt className="text-[16px] font-semibold text-paper">{item.q}</dt>
             <dd className="mt-2 leading-relaxed text-fog">{item.a}</dd>
           </div>

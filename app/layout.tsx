@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
+import { Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { APP_NAME, APP_STORE_ID } from "@/lib/site";
+
+const barlow = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-barlow",
+});
 
 export const metadata: Metadata = {
-  title: "Microprism: Honest Camera",
+  metadataBase: new URL("https://ryansan2001-source.github.io"),
+  title: APP_NAME,
   description:
-    "Shoot pure, unfiltered RAW, then wrap it in the warm, grainy looks of the early-smartphone filter era. A real camera for iPhone, private by design.",
+    "A RAW camera for iPhone with a coach that helps before you shoot and film looks drawn by hand. Free to start, no subscription, private by design.",
+  // Shows Apple's App Store banner in Safari on iPhone.
+  itunes: { appId: APP_STORE_ID },
   keywords: [
     "Microprism",
     "honest camera",
+    "photo coach",
     "RAW camera iPhone",
     "retro film looks",
     "digicam",
@@ -17,11 +29,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ryan McGee" }],
   openGraph: {
-    title: "Microprism: Honest Camera",
+    title: APP_NAME,
     description:
-      "Pure, unfiltered RAW, wrapped in the warm, grainy looks of the early-smartphone filter era.",
+      "Honest RAW photos, a coach that helps before you shoot, and film looks drawn by hand.",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -30,8 +43,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="grain min-h-screen">
+    <html lang="en" className={barlow.variable}>
+      <body className="min-h-screen">
         <Nav />
         <main>{children}</main>
         <Footer />

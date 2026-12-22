@@ -42,3 +42,9 @@ export and publishes it to GitHub Pages. In the repo settings, set
 - `/` marketing home
 - `/support/` contact and FAQ
 - `/privacy/` privacy policy
+
+## Look photos
+
+`public/looks/` is one CC0 photo rendered through the app's own look code (`LookEngine`), and
+`lib/looks.ts` lists the names. Update both if the app's looks change. App screens in
+`public/screenshots/` come from `tools/screenshots.sh` in the app repo.

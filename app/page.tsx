@@ -1,363 +1,240 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LookViewer } from "@/components/LookViewer";
 import { asset } from "@/lib/base";
+import { APP_STORE_URL } from "@/lib/site";
 
-const APP_STORE_URL = "https://apps.apple.com/app/id6801923923";
-
-const shots = {
-  honest: asset("/screenshots/01-honest-framed.png"),
-  coach: asset("/screenshots/03-coach-framed.png"),
-  camera: asset("/screenshots/camera-seeded-framed.png"),
-  studioGrid: asset("/screenshots/studio-grid-framed.png"),
-  studioLook: asset("/screenshots/studio-edit-look-framed.png"),
-  studioLevels: asset("/screenshots/studio-edit-levels-framed.png"),
-};
-
-function Phone({
-  src,
-  alt,
-  priority = false,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-  className?: string;
-}) {
+function Screen({ name, alt }: { name: string; alt: string }) {
   return (
-    <div
-      className={`overflow-hidden rounded-[2rem] border border-line bg-panel shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85),0_0_60px_-20px_rgba(119,161,212,0.25),0_20px_70px_-30px_rgba(201,121,58,0.25)] ${className}`}
-    >
-      <Image
-        src={src}
+    <div className="screen">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={asset(`/screenshots/${name}.webp`)}
         alt={alt}
-        width={1320}
-        height={2868}
-        priority={priority}
-        className="h-auto w-full"
+        width={660}
+        height={1434}
+        loading="lazy"
       />
     </div>
   );
 }
 
+// Real coach tips, word for word (CoachHint.swift).
+const tips = [
+  "Eyes closed, wait a beat",
+  "Wipe your lens",
+  "Face in shadow, tap their face",
+  "Blown highlights, tap the bright area",
+  "Busy background, change your angle",
+  "Don't crop at the joints",
+];
+
+const camera = [
+  ["RAW and ProRAW", "Plain RAW by default. Apple ProRAW is one toggle away on iPhones that support it."],
+  ["Manual controls", "Shutter speed and zoom, plus aperture on iPhone 18 Pro. Focus, ISO and exposure come from the Camera Control button on iPhones that have it."],
+  ["Face focus", "Tap a face to lock focus and exposure on it. It follows as they move."],
+  ["Live readouts", "Histogram, focus peaking and zebra stripes, only when you want them."],
+  ["Long exposure", "Light trails and silky water, made by blending frames."],
+  ["Video in your look", "Clips record with your look applied, just as you see it."],
+  ["Creative prompts", "Two small photo challenges a day, if you want a push to go out and shoot."],
+  ["Works with iOS", "Open it from Shortcuts, widgets and Control Center."],
+] as const;
+
+const plans: [string, boolean][] = [
+  ["Honest RAW photos", true],
+  ["The whole coach", true],
+  ["Face focus", true],
+  ["Lock Screen camera", true],
+  ["Daylight, Silver and Portrait looks", true],
+  ["Every other look", false],
+  ["Your own .cube LUTs", false],
+  ["Studio editing and export", false],
+  ["Video", false],
+  ["Long exposure", false],
+];
+
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-80"
-          style={{
-            background:
-              "radial-gradient(55% 45% at 20% -5%, rgba(119,161,212,0.22), transparent 60%), radial-gradient(60% 50% at 80% 15%, rgba(230,161,92,0.20), transparent 60%), radial-gradient(50% 45% at 55% 100%, rgba(201,121,58,0.14), transparent 55%)",
-          }}
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-2">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-soft px-3 py-1 text-[12px] uppercase tracking-widest text-ember">
-              Now on the App Store
-            </span>
-            <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-              Your photos, honest.
-            </h1>
-            <p className="mt-5 max-w-md text-balance text-lg leading-relaxed text-fog">
-              Microprism captures pure, unfiltered RAW, the scene as your lens
-              actually saw it. Then you wrap it in the warm, grainy looks of the
-              early-smartphone filter era. On your terms.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href={APP_STORE_URL}
-                className="rounded-full bg-ember px-6 py-3 text-[15px] font-semibold text-ink transition-transform hover:-translate-y-0.5"
-              >
-                Get it on the App Store
-              </a>
-              <Link
-                href="/#looks"
-                className="rounded-full border border-line px-6 py-3 text-[15px] font-semibold text-paper transition-colors hover:border-fog"
-              >
-                See the looks
-              </Link>
-            </div>
-            <p className="mt-6 text-[13px] text-fog-soft">
-              Free to start, with a one-time unlock. Never a subscription. Runs
-              entirely on your device: no account, no tracking, nothing
-              collected.
-            </p>
-          </div>
-
-          <div className="mx-auto w-full max-w-[300px]">
-            <Phone src={shots.honest} alt="Microprism camera showing an honest, unfiltered capture" priority />
-          </div>
-        </div>
-      </section>
-
-      {/* Honest capture */}
-      <Section
-        eyebrow="Honest capture"
-        title="No smoothing. No watercolor skies. No invisible fixes."
-        body="Most phone cameras process your photos into a smooth, plastic look before you ever see them. Microprism turns the heavy computational processing all the way down and captures pure RAW, with real detail and real grain. Prefer Apple's richer pipeline? Apple ProRAW is one toggle away."
-      />
-
-      {/* Looks */}
-      <SplitSection
-        id="looks"
-        eyebrow="Looks, not filters"
-        title="The look of early phone photos, done right."
-        points={[
-          "Warm, faded color and moody high-contrast fades.",
-          "True black and white, from crunchy and neutral to soft and cool.",
-          "Cinematic and classic emulsion grades with real grain, bloom and halation.",
-          "Your own .cube LUTs, imported from Files and used right alongside the built-in looks.",
-        ]}
-        footnote="Every look is drawn by hand, not borrowed. The retro looks soften detail on purpose, the way early phone photos did. The cinematic looks keep every pixel."
-        shot={shots.studioGrid}
-        shotAlt="One RAW shot shown in many Microprism looks"
-      />
-
-      {/* Real camera */}
-      <section id="camera" className="mx-auto max-w-6xl px-5 py-20">
-        <Eyebrow>A real camera under the hood</Eyebrow>
-        <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          Everything you reach for, right where you need it.
-        </h2>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Feature title="RAW and ProRAW" body="Bayer RAW by default, with optional Apple ProRAW when you want it." />
-            <Feature title="Manual controls" body="Shutter speed and zoom, plus aperture on iPhone 18 Pro. Add focus, ISO and exposure on iPhones with the Camera Control button." />
-            <Feature title="Face focus" body="Tap a face to lock focus and exposure on it, and it follows as they move." />
-            <Feature title="Live readouts" body="A live histogram, focus peaking and zebra stripes for precise exposure." />
-            <Feature title="Software long exposure" body="Light trails and silky water, no tripod app required." />
-            <Feature title="Video in your look" body="Record clips with your chosen look applied, live, just as you see it." />
-            <Feature title="Studio" body="Come back to any RAW shot later to re-look, crop, straighten and fine-tune. Your original is never touched." />
-            <Feature title="Creative prompts" body="Gentle twice-daily photo challenges that get you out and shooting." />
-            <Feature title="Picks up where you left off" body="The camera reopens with your last look, mode, lens and readouts. Or start fresh every time." />
-          </div>
-          <div className="mx-auto w-full max-w-[280px]">
-            <Phone src={shots.camera} alt="Microprism manual camera controls" />
-          </div>
-        </div>
-      </section>
-
-      {/* Studio */}
-      <section className="relative overflow-hidden border-y border-line/60 bg-ink-soft">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 15% 0%, rgba(119,161,212,0.14), transparent 60%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5 py-20">
-          <Eyebrow>A studio that remembers</Eyebrow>
-          <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            One RAW. Every look. Whenever you come back to it.
-          </h2>
-          <p className="mt-4 max-w-xl text-fog">
-            Re-develop any shot into a new style, non-destructively, including
-            your own LUTs. Crop freely or to a classic ratio, straighten, and
-            fine-tune exposure, levels and grain, or turn a shot into a
-            screen-print halftone or a two-ink riso duotone. Import your existing
-            photos to give them a new look, and export to iCloud Drive when you
-            want a backup.
+      <section className="wrap hero">
+        <div className="hero-copy">
+          <h1>Your photos, honest.</h1>
+          <p className="lede">
+            Microprism is a RAW camera for iPhone. It skips the heavy processing,
+            coaches you before you press the shutter, and gives you film looks
+            drawn by hand for when you want them.
           </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            <div className="mx-auto w-full max-w-[240px]">
-              <Phone src={shots.studioGrid} alt="Studio grid of one RAW shot in many looks" />
-            </div>
-            <div className="mx-auto w-full max-w-[240px]">
-              <Phone src={shots.studioLook} alt="Re-developing a RAW shot into a new look" />
-            </div>
-            <div className="mx-auto w-full max-w-[240px]">
-              <Phone src={shots.studioLevels} alt="Fine-tuning levels in Studio" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Coach (modest) */}
-      <SplitSection
-        reverse
-        eyebrow="A coach when you want one"
-        title="It catches it before you shoot."
-        points={[
-          "Closed eyes, a tilted horizon, blown highlights, a cut-off hand or a smudged lens, spotted live.",
-          "Tips you can act on right now: where your subject should sit, what to tap, when to wait for the light.",
-          "A quick note after the shot, if you want one.",
-          "It never edits your photo for you, and it runs entirely on your device.",
-        ]}
-        shot={shots.coach}
-        shotAlt="An optional composition tip shown over a live scene"
-      />
-
-      {/* Pricing */}
-      <section id="pricing" className="mx-auto max-w-6xl px-5 pt-20">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-[var(--radius-card)] border border-line bg-panel/60 p-8">
-            <Eyebrow>Free to start</Eyebrow>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">Shoot right away.</h3>
-            <p className="mt-3 text-fog">
-              Honest RAW capture, a set of sample looks, the whole coach and face
-              focus, at no charge.
-            </p>
-          </div>
-          <div className="rounded-[var(--radius-card)] border border-line bg-panel/60 p-8">
-            <Eyebrow>Yours to unlock</Eyebrow>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">One purchase, kept forever.</h3>
-            <p className="mt-3 text-fog">
-              A single one-time unlock, never a subscription, opens the full look
-              catalog, your own .cube LUTs, Studio, video and long exposure.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Privacy */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="rounded-[var(--radius-card)] border border-line bg-panel p-8 sm:p-12">
-          <Eyebrow>Yours, and only yours</Eyebrow>
-          <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Private by design.
-          </h2>
-          <p className="mt-4 max-w-2xl text-fog">
-            Microprism runs entirely on your device. No account, no sign-up, no
-            tracking, nothing is collected. Your photos never leave your phone
-            unless you choose to share them.
-          </p>
-          <Link
-            href="/privacy/"
-            className="mt-6 inline-block text-[15px] font-semibold text-ember hover:text-halation"
-          >
-            Read the full privacy policy
-          </Link>
-        </div>
-      </section>
-
-      {/* Closing band */}
-      <section className="relative overflow-hidden border-t border-line/60 bg-ink-soft">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(80% 90% at 50% 120%, rgba(230,161,92,0.18), transparent 60%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 text-center">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Shoot honest. Finish with feeling.
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-fog">
-            Microprism is on the App Store for iPhone. Questions? We are happy to
-            help.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
-              href={APP_STORE_URL}
-              className="inline-block rounded-full bg-ember px-7 py-3 text-[15px] font-semibold text-ink transition-transform hover:-translate-y-0.5"
-            >
+          <div className="actions">
+            <a href={APP_STORE_URL} className="button">
               Get it on the App Store
             </a>
-            <Link
-              href="/support/"
-              className="inline-block rounded-full border border-line px-7 py-3 text-[15px] font-semibold text-paper transition-colors hover:border-fog"
-            >
-              Get support
-            </Link>
           </div>
+          <p className="fine">
+            Free to start, with one optional purchase and no subscription. No
+            account, no tracking.
+          </p>
+        </div>
+        <LookViewer />
+      </section>
+
+      <section id="coach" className="band">
+        <div className="wrap split">
+          <div>
+            <h2>A coach that catches it before you shoot</h2>
+            <p className="lede">
+              It watches the frame and the light with you, and tells you the one
+              thing worth fixing right now. When you&rsquo;ve fixed it, it says so.
+            </p>
+            <ul className="tips" aria-label="Examples of coach tips">
+              {tips.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <p className="fine">
+              The coach never edits your photo, runs entirely on your iPhone, and
+              turns off with one tap.
+            </p>
+          </div>
+          <Screen
+            name="coach"
+            alt="The camera pointed at a tilted sea horizon, with a coach tip to level it"
+          />
+        </div>
+      </section>
+
+      <section className="wrap">
+        <h2>New in version 1.5</h2>
+        <div className="news">
+          <div>
+            <h3>Shoot from the Lock Screen</h3>
+            <p>
+              Add the Microprism control and it opens a quick camera in your
+              current look, no unlocking needed.
+            </p>
+            <Link href="/support/#lock-screen">How to add it</Link>
+          </div>
+          <div>
+            <h3>48 MP photos</h3>
+            <p>
+              The finest detail your lens can record, on iPhones that support it.
+              Turn it on in Settings.
+            </p>
+          </div>
+          <div>
+            <h3>Center Stage front camera</h3>
+            <p>
+              Turn the frame to landscape without turning your iPhone, or let it
+              fit everyone in, on iPhones with the square front camera.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="camera" className="band">
+        <div className="wrap split split-reverse">
+          <Screen
+            name="looks"
+            alt="The camera with the look drawer open over a busy street"
+          />
+          <div>
+            <h2>Everything you reach for, right where you need it</h2>
+            <dl className="features">
+              {camera.map(([t, d]) => (
+                <div key={t}>
+                  <dt>{t}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="studio" className="wrap split split-wide">
+        <div>
+          <h2>Come back later and develop it again</h2>
+          <p className="lede">
+            Studio keeps your RAW shots so you can change the look, crop,
+            straighten and fine-tune at any time. Your original is never touched.
+          </p>
+          <ul className="plain">
+            <li>Use any built-in look, or your own .cube LUTs from Files.</li>
+            <li>Turn a shot into a screen-print halftone or a two-ink riso print.</li>
+            <li>Import older photos and give them a new look.</li>
+            <li>Save to Photos, or export to iCloud Drive.</li>
+          </ul>
+        </div>
+        <div className="pair">
+          <Screen name="studio-grid" alt="The Studio library with six photos" />
+          <Screen name="studio-print" alt="A portrait turned into a red and black riso print" />
+        </div>
+      </section>
+
+      <section id="pricing" className="band">
+        <div className="wrap pricing">
+          <div>
+            <h2>Free to start. One purchase for the rest.</h2>
+            <p className="lede">
+              The unlock is a single purchase you keep. There is no subscription.
+            </p>
+            <a href={APP_STORE_URL} className="button">
+              Get it on the App Store
+            </a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">What you get</th>
+                <th scope="col">Free</th>
+                <th scope="col">Unlock</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map(([label, free]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td>{free ? <Check label="Included" /> : <span className="sr-only">Not included</span>}</td>
+                  <td><Check label="Included" /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="wrap intro">
+        <h2>Nothing leaves your iPhone unless you share it</h2>
+        <p className="lede">
+          No account, no sign-up, no tracking, and nothing is collected. The coach
+          runs on your device too.
+        </p>
+        <Link href="/privacy/">Read the privacy policy</Link>
+      </section>
+
+      <section className="horizon">
+        <div className="wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset("/app-icon.webp")} alt="" width={112} height={112} loading="lazy" />
+          <h2>Shoot honest. Finish with feeling.</h2>
+          <a href={APP_STORE_URL} className="button button-light">
+            Get it on the App Store
+          </a>
         </div>
       </section>
     </>
   );
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Check({ label }: { label: string }) {
   return (
-    <span className="text-[12px] uppercase tracking-widest text-ember">
-      {children}
-    </span>
-  );
-}
-
-function Section({
-  eyebrow,
-  title,
-  body,
-}: {
-  eyebrow: string;
-  title: string;
-  body: string;
-}) {
-  return (
-    <section className="mx-auto max-w-3xl px-5 py-20 text-center">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-        {title}
-      </h2>
-      <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-fog">
-        {body}
-      </p>
-    </section>
-  );
-}
-
-function SplitSection({
-  id,
-  eyebrow,
-  title,
-  points,
-  footnote,
-  shot,
-  shotAlt,
-  reverse = false,
-}: {
-  id?: string;
-  eyebrow: string;
-  title: string;
-  points: string[];
-  footnote?: string;
-  shot: string;
-  shotAlt: string;
-  reverse?: boolean;
-}) {
-  return (
-    <section id={id} className="mx-auto max-w-6xl px-5 py-20">
-      <div
-        className={`grid items-center gap-12 lg:grid-cols-2 ${
-          reverse ? "lg:[&>*:first-child]:order-2" : ""
-        }`}
-      >
-        <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-3 max-w-md text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {title}
-          </h2>
-          <ul className="mt-6 space-y-3">
-            {points.map((p) => (
-              <li key={p} className="flex gap-3 text-fog">
-                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-ember" />
-                <span className="leading-relaxed">{p}</span>
-              </li>
-            ))}
-          </ul>
-          {footnote && (
-            <p className="mt-6 max-w-md text-[14px] leading-relaxed text-fog-soft">
-              {footnote}
-            </p>
-          )}
-        </div>
-        <div className="mx-auto w-full max-w-[280px]">
-          <Phone src={shot} alt={shotAlt} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Feature({ title, body }: { title: string; body: string }) {
-  return (
-    <div className="rounded-2xl border border-line bg-panel/60 p-5">
-      <h3 className="text-[15px] font-semibold text-paper">{title}</h3>
-      <p className="mt-2 text-[14px] leading-relaxed text-fog">{body}</p>
-    </div>
+    <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label={label}>
+      <path
+        d="M4 10.5 8.2 14.7 16 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
