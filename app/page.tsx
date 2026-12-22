@@ -124,7 +124,7 @@ export default function Home() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="grid gap-4 sm:grid-cols-2">
             <Feature title="RAW and ProRAW" body="Bayer RAW by default, with optional Apple ProRAW when you want it." />
-            <Feature title="Full manual control" body="Focus, exposure, ISO, shutter and zoom, plus aperture on iPhone 18 Pro." />
+            <Feature title="Manual controls" body="Shutter speed and zoom, plus aperture on iPhone 18 Pro. Add focus, ISO and exposure on iPhones with the Camera Control button." />
             <Feature title="Face focus" body="Tap a face to lock focus and exposure on it, and it follows as they move." />
             <Feature title="Live readouts" body="A live histogram, focus peaking and zebra stripes for precise exposure." />
             <Feature title="Software long exposure" body="Light trails and silky water, no tripod app required." />
